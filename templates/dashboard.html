@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://static.vecteezy.com/system/resources/thumbnails/071/128/736/small/futuristic-bank-building-hologram-on-circuit-board-representing-fintech-and-online-banking-photo.jpg">
+    <title>Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .content-section {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 20, 60, 0.3);
+            margin-bottom: 20px;
+            border: 1px solid rgba(26, 135, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+        }
+
+        /* Vertical Navigation - Pure CSS */
+        .nav {
+            list-style: none;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 15px 35px rgba(0, 20, 60, 0.4);
+            max-width: 280px;
+            border: 1px solid rgba(26, 135, 255, 0.3);
+        }
+
+        .nav-item {
+            margin-bottom: 4px;
+        }
+
+        .nav-link {
+            display: block;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(26, 135, 255, 0.2);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(45deg, #1e3a8a, #3b82f6);
+            color: white;
+            border-color: #60a5fa;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .nav-link:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #ffffff;
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        .nav-link.disabled {
+            color: #666;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .username {
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px 16px;
+            background: rgba(59, 130, 246, 0.2);
+            border-radius: 25px;
+            display: inline-block;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
+
+        .dashboard-image {
+            width: 450px;
+            height: 450px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 20, 60, 0.5);
+            object-fit: cover;
+            border: 2px solid rgba(26, 135, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="content-section">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="username">{{username}}</div>
+        </div>
+        
+        <ul class="nav">
+            <li class="nav-item">
+                <a class="nav-link" href="{{url_for('balance')}}">Balance</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{url_for('deposit')}}">Deposit</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{url_for('withdraw')}}">Withdraw</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{url_for('userstatements')}}">Mini Statements</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{url_for('userlogout')}}">Logout</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{url_for('userdelete')}}">Delete Account</a>
+            </li>
+        </ul>
+    </div>
+    
+    <img src="https://static.vecteezy.com/system/resources/thumbnails/071/128/736/small/futuristic-bank-building-hologram-on-circuit-board-representing-fintech-and-online-banking-photo.jpg" 
+         alt="Fintech Dashboard" class="dashboard-image">
+</body>
+</html>

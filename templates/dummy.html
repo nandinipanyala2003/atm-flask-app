@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dummy</title>
+</head>
+<body>
+    <section class='mydata'>
+     <h1>Dummy</h1>
+     <table border='2px'>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Amount</th>
+        </tr>
+        {% for i in data %}
+            <tr>
+                <td>{{i}}</td>
+                <td>{{data[i]['useremail']}}</td>
+                <td>{{data[i]['Amount']}}</td>
+            </tr>
+            {% endfor%}
+      </table>
+    </section>
+    
+   {# <h1>dummy</h1>
+     {# <center> <p> {{name}}</p></center> #}  <!-- {# #}we can use it comment-->
+    {%  if  age>18 %}
+        {% if age%2==0 %}
+        <p>eligible with gold</p>
+        {% else %}
+        <p>eligible with silver</p>
+        {% endif %}
+    {%  else %}
+    <p>not eligible</p>
+    {% endif %}    #}
+</body>
+</html>

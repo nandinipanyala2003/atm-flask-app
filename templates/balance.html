@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance</title>
+    <link rel="icon" href="https://i.pinimg.com/236x/64/dd/80/64dd80d9cb08cdd042e520f07f338a20.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 5px;
+        }
+
+        .balance-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 20, 60, 0.4);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(26, 135, 255, 0.3);
+        }
+
+        .webpage-image {
+            width: 380px;
+            height: 380px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 20, 60, 0.5);
+            border: 2px solid rgba(26, 135, 255, 0.3);
+        }
+        .check-icon {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #3b82f6, #1e40af);
+            color: white;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            margin-right: 8px;
+            vertical-align: middle;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .check-icon::before {
+            content: "✓";
+        }
+        .rupee-icon {
+            width: 45px !important;
+            height: 45px !important;
+            margin-left: 10px;
+            vertical-align: middle;
+            filter: brightness(1.2) drop-shadow(0 4px 12px rgba(16, 185, 129, 0.5));
+        }
+
+        .rupee-icon path {
+            fill: #10b981;
+        }
+
+        h1 {
+            color: #e0e0e0;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        p {
+            font-size: 48px;
+            font-weight: 700;
+            color: #60a5fa;
+            margin: 0;
+            text-shadow: 0 2px 8px rgba(96, 165, 250, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .balance-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="balance-container">
+        <h1><span class="check-icon"></span>Available Balance fetched successfully</h1>
+        <div class="balance-display">
+            <p>{{balance_amount}}</p>
+            <!-- Bootstrap Icons SVG Rupee -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="#10b981" class="bi bi-currency-rupee rupee-icon" viewBox="0 0 16 16">
+                <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+            </svg>
+        </div>
+    </div>
+    
+    <img src="https://i.pinimg.com/236x/64/dd/80/64dd80d9cb08cdd042e520f07f338a20.jpg" 
+         alt="Logo" class="webpage-image">
+</body>
+</html>

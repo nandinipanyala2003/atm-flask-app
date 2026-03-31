@@ -1,0 +1,36 @@
+*{
+    margin: 0;
+    font-family: sans-serif;
+}
+h1{
+    text-align: center;
+}
+.navbar{
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    background-color: Black;
+    color: white;
+
+}
+.navbar a{
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    
+    padding: 10px;
+}
+button{
+    text-align: center;
+}
+.navbar a:hover{
+    border: 1px solid white;
+}
+
+.navbar a:active{
+    background-color: gold;
+}
+
+button:active{
+    background-color: aqua;
+}

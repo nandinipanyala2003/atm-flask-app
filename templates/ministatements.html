@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Statements</title>
+    <link rel="icon" href="https://www.shutterstock.com/image-photo/image-bank-statement-deposits-credits-260nw-96904435.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+            font-family: system-ui, sans-serif;
+            padding: 50px 20px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Title - EXACT MIDDLE */
+        .page-title {
+            text-align: center;
+            color: #60a5fa;
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 50px;
+            text-shadow: 0 4px 20px rgba(96, 165, 250, 0.3);
+        }
+
+        /* Tables - FIXED POSITION */
+        .tables-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .table-wrapper {
+            width: 500px; /* FIXED WIDTH */
+        }
+
+        .table-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(26, 135, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 20, 60, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #e0e0e0;
+        }
+
+        tr:nth-child(1) th {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            padding: 15px 12px;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .withdraw-table tr:nth-child(1) th {
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+        }
+
+        tr td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Title - MIDDLE -->
+        <h1 class="page-title">Mini Statements</h1>
+
+        <!-- Deposit LEFT + Withdraw RIGHT - NO tbody/thead -->
+        <div class="tables-container">
+            <!-- Deposit Table - LEFT -->
+            <div class="table-wrapper">
+                <div class="table-container">
+                    <table>
+                        <tr>
+                            <th>Deposit Amount</th>
+                            <th>Deposit Time</th>
+                        </tr>
+                        {% for i in deposit_statement_info %}
+                        <tr>
+                            <td>₹{{i[0]}}</td>
+                            <td>{{i[1]}}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+
+            <!-- Withdraw Table - RIGHT -->
+            <div class="table-wrapper">
+                <div class="table-container">
+                    <table class="withdraw-table">
+                        <tr>
+                            <th>Withdraw Amount</th>
+                            <th>Withdraw Time</th>
+                        </tr>
+                        {% for j in withdraw_statement_info %}
+                        <tr>
+                            <td>₹{{j[0]}}</td>
+                            <td>{{j[1]}}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
